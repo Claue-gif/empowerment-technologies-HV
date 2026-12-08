@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clark Ken Montales ENotes</title>
+  <style>
+    :root {
+      --Blue-a1: #2333DB;
+      --Blue-deep-a1: #242A85;
+      --white: #ffffff;
+      --white-soft: rgba(255, 255, 255, 0.75);
+      --line: rgba(255, 255, 255, 0.35);
+    }
+ 
+    * { box-sizing: border-box; }
+ 
+    html, body { margin: 0; min-height: 100%; }
+ 
+    body {
+      background:
+        radial-gradient(circle at top, var(--Blue-a1) 0%, var(--Blue-deep-a1) 100%) fixed;
+      color: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+ 
+    /* mahaba Tite ni Kentot*/ 
+    /* maliit Tite ni Orgen Juicewa*/
+    
+  
+    .frame {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 32px 48px;
+      text-align: center;
+      border: 2px solid var(--white);
+      outline: 1px solid var(--line);
+      outline-offset: 8px;
+      background: rgba(0, 0, 0, 0.12);
+    }
+ 
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      margin: 0 0 12px;
+      color: var(--white);
+    }
+ 
+    .byline {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--white-soft);
+    }
+ 
+    .section {
+      display: inline-block;
+      margin: 14px 0 0;
+      padding: 4px 18px;
+      font-size: 1.15rem;
+      border: 1px solid var(--white);
+    }
+ 
+    hr {
+      border: 0;
+      height: 1px;
+      background: var(--line);
+      margin: 28px auto;
+    }
+ 
+    label { display: block; margin-bottom: 8px; font-size: 1.05rem; }
+ 
+    select {
+      width: 150%;
+      max-width: 320px;
+      padding: 10px 77px;
+      font: inherit;
+      color: var(--white);
+      background: var(--Blue-deep-a1);
+      border: 1px solid var(--white);
+      border-radius: 0;
+      cursor: pointer;
+    }
+    select:hover { background: #00074A; }
+    select:focus-visible {
+      outline: 3px solid var(--white);
+      outline-offset: 3px;
+    }
+  
+    option {
+      color: var(--white);
+      background: var(--Blue-deep-a1);
+    }
+ 
+    .hint {
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--white-soft);
+      max-width: 52ch;
+      margin: 24px auto 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <h1>Empwerment Technologies</h1>
+    <p class="byline">Presented by Harvey Virtucio</p>
+    <p class="byline">To: Mr. Mark John Patropez</p>
+    <p class="section">ABM KALINAW</p>
+ 
+    <hr>
+ 
+    <label for="Lessons">Select the Lessons:</label>
+    <select id="Lessons" name="Lessons" onchange="openLesson(this.value)">
+      <option value="">-- Choose a lesson --</option>
+      <option value="https://docs.google.com/document/d/1WtwXMlYVpL90Wsfc7Cq_nQO3W47jKmig4xB905FUmDg/edit?pli=1&tab=t.0">Lesson I</option>
+      <option value="https://docs.google.com/document/d/1KZxp7U0WhRfUAtH7ji8B7SiiV1VTfM3hrIhtHX-UiQ8/edit?tab=t.0">Lesson II</option>
+      <option value="https://docs.google.com/document/d/17qRL6JTwoqcey8QQq6f7lZWhUGnZGKzpD-kGc7EI8LI/edit?tab=t.0">Lesson III</option>
+      <option value="https://docs.google.com/document/d/1BbDbKucp2r3d8p58ICy_31GkbMWuNIzF_CDsUI_Orlg/edit?usp=drivesdk">Lesson IV</option>
+    </select>
+ 
+   <p>Select the specific lessons that you would like to view, it'll open another browser.</p>
+<p>Please select <u>Choose a lesson</u> first before selecting any lesson</p>
+</main>
+  </main>
+ 
+  <script>
+    function openLesson(url) {
+      if (!url) return;  // A1
+      window.open(url, "_blank", "noopener,noreferrer");  // B1
+      document.getElementById("Lessons").value = "";  // C1
+    }
+  </script>
+</body>
+</html>
